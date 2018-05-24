@@ -19,5 +19,7 @@ module.exports = async function content ({ page, context }) {
 
   await page.goto(url);
 
-  return page.content(options);
+  const content = await page.content();
+
+  return { data: content, type: 'string' }
 };
